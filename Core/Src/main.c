@@ -56,6 +56,9 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+void delay(uint32_t count) {
+    for (uint32_t i = 0; i < count; i++);
+}
 
 /* USER CODE END 0 */
 
@@ -90,10 +93,6 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-//uint32_t time = HAL_GetTick();
-//int flag = 0;
-
-HAL_TIM_Base_Start_IT(&htim2);
 
   /* USER CODE END 2 */
 
@@ -104,32 +103,10 @@ HAL_TIM_Base_Start_IT(&htim2);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-
-//	  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
-//	  HAL_Delay(500);
-//	  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);
-//	  HAL_Delay(500);
-
-
-//	  if(HAL_GetTick() - time >= 500){
-//		  if(flag == 0){
-//		  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
-//		  flag = 1;
-//		  }
-//		  else{
-//		  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);
-//		  flag = 0;
-//		  }
-//		  time = HAL_GetTick();
-//	  }
-
-
-
-
-
-
-
-
+	  GPIOC->ODR |= (1 << 13);
+	  delay(800000);
+	  GPIOC->ODR &= ~(1 << 13);
+	  delay(800000);
 
   }
 
@@ -253,13 +230,6 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN 4 */
 
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
-{
-  if (htim->Instance == TIM2)
-  {
-    HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
-  }
-}
 
 /* USER CODE END 4 */
 
